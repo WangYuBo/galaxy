@@ -1,0 +1,418 @@
+/* ===== Additional Animations ===== */
+
+/* ===== Orbit Animation Enhancements ===== */
+.orbit {
+    animation-fill-mode: forwards;
+}
+
+.orbit.paused {
+    animation-play-state: paused !important;
+}
+
+.orbit.dimmed {
+    opacity: 0.3;
+    transition: opacity var(--transition-slow);
+}
+
+/* ===== Planet Selection Animations ===== */
+.planet.selected {
+    animation: planet-select 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    z-index: 1000;
+}
+
+@keyframes planet-select {
+    0% {
+        transform: translateX(-50%) scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: translateX(-50%) scale(2);
+        filter: brightness(1.5);
+    }
+    100% {
+        transform: translateX(-50%) scale(1.8);
+        filter: brightness(1.3) drop-shadow(0 0 30px currentColor);
+    }
+}
+
+.planet.selected .planet-glow {
+    opacity: 1 !important;
+    animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        filter: blur(10px) brightness(1);
+    }
+    50% {
+        filter: blur(15px) brightness(1.5);
+    }
+}
+
+/* ===== Planet Centering Animation ===== */
+@keyframes move-to-center {
+    from {
+        transform: translateX(-50%) translate(0, 0) scale(1);
+    }
+    to {
+        transform: translateX(-50%) translate(var(--target-x, 0), var(--target-y, 0)) scale(1.8);
+    }
+}
+
+.planet.centering {
+    animation: move-to-center 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ===== Info Panel Slide Animation ===== */
+.info-panel.sliding {
+    animation: slide-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.info-panel.sliding-out {
+    animation: slide-out 0.5s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+@keyframes slide-in {
+    from {
+        right: -400px;
+        opacity: 0;
+    }
+    to {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes slide-out {
+    from {
+        right: 0;
+        opacity: 1;
+    }
+    to {
+        right: -400px;
+        opacity: 0;
+    }
+}
+
+/* ===== Background Animation Controls ===== */
+.stars-layer.paused {
+    animation-play-state: paused;
+}
+
+.nebula-layer.paused {
+    animation-play-state: paused;
+}
+
+/* ===== Planet Data Reveal Animation ===== */
+.info-content {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all var(--transition-slow);
+}
+
+.info-panel.active .info-content {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.stat-item {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all var(--transition-base);
+}
+
+.info-panel.active .stat-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.info-panel.active .stat-item:nth-child(1) { transition-delay: 0.1s; }
+.info-panel.active .stat-item:nth-child(2) { transition-delay: 0.2s; }
+.info-panel.active .stat-item:nth-child(3) { transition-delay: 0.3s; }
+.info-panel.active .stat-item:nth-child(4) { transition-delay: 0.4s; }
+.info-panel.active .stat-item:nth-child(5) { transition-delay: 0.5s; }
+
+.planet-description {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all var(--transition-base);
+    transition-delay: 0.6s;
+}
+
+.info-panel.active .planet-description {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.interesting-fact {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all var(--transition-base);
+    transition-delay: 0.7s;
+}
+
+.info-panel.active .interesting-fact {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Search Results Animation ===== */
+.search-result-item {
+    opacity: 0;
+    transform: translateX(-10px);
+    animation: result-slide-in 0.3s forwards;
+}
+
+@keyframes result-slide-in {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.search-results.active .search-result-item:nth-child(1) { animation-delay: 0.05s; }
+.search-results.active .search-result-item:nth-child(2) { animation-delay: 0.1s; }
+.search-results.active .search-result-item:nth-child(3) { animation-delay: 0.15s; }
+.search-results.active .search-result-item:nth-child(4) { animation-delay: 0.2s; }
+.search-results.active .search-result-item:nth-child(5) { animation-delay: 0.25s; }
+.search-results.active .search-result-item:nth-child(6) { animation-delay: 0.3s; }
+.search-results.active .search-result-item:nth-child(7) { animation-delay: 0.35s; }
+.search-results.active .search-result-item:nth-child(8) { animation-delay: 0.4s; }
+.search-results.active .search-result-item:nth-child(9) { animation-delay: 0.45s; }
+
+/* ===== Control Panel Animation ===== */
+.control-panel {
+    animation: panel-slide-up 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s both;
+    opacity: 0;
+    transform: translateX(-50%) translateY(100px);
+}
+
+@keyframes panel-slide-up {
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.search-box {
+    animation: search-fade-in 0.8s ease-out 0.3s both;
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+}
+
+@keyframes search-fade-in {
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ===== Loading Screen Exit Animation ===== */
+.loading-screen.exiting {
+    animation: loading-exit 0.8s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+@keyframes loading-exit {
+    from {
+        opacity: 1;
+        visibility: visible;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* ===== Pulse Animation for Interactive Elements ===== */
+@keyframes subtle-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.planet:not(:hover):not(:focus) {
+    animation: subtle-pulse 4s ease-in-out infinite;
+    animation-delay: calc(var(--planet-index, 0) * 0.5s);
+}
+
+/* ===== Orbit Hover Effects ===== */
+.orbit:hover {
+    border-color: rgba(100, 255, 218, 0.4);
+    box-shadow:
+        0 0 20px rgba(100, 255, 218, 0.2),
+        inset 0 0 20px rgba(100, 255, 218, 0.1);
+    transition: all var(--transition-base);
+}
+
+/* ===== Reset Animation ===== */
+@keyframes reset-all {
+    from {
+        transform: var(--current-transform, none);
+        filter: var(--current-filter, none);
+        opacity: var(--current-opacity, 1);
+    }
+    to {
+        transform: none;
+        filter: none;
+        opacity: 1;
+    }
+}
+
+.planet.resetting {
+    animation: reset-all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.orbit.resetting {
+    animation: reset-all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ===== Speed Control Animation ===== */
+.speed-control input[type="range"]::-webkit-slider-thumb {
+    transition: all var(--transition-fast);
+}
+
+.speed-control input[type="range"]::-webkit-slider-thumb:active {
+    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(100, 255, 218, 0.6);
+}
+
+/* ===== Close Button Hover Animation ===== */
+.close-btn {
+    transition: all var(--transition-fast);
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
+}
+
+/* ===== Theme Toggle Animation ===== */
+.theme-toggle input[type="checkbox"] {
+    transition: all var(--transition-fast);
+}
+
+.theme-toggle input[type="checkbox"]:checked {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(100, 255, 218, 0.4);
+}
+
+/* ===== Keyboard Navigation Indicator ===== */
+.planet.keyboard-focused {
+    animation: keyboard-focus-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes keyboard-focus-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(100, 255, 218, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(100, 255, 218, 0);
+    }
+}
+
+/* ===== Error State Animation ===== */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.search-box.error input {
+    animation: shake 0.5s ease-in-out;
+    border-color: var(--secondary-color);
+}
+
+/* ===== Smooth Transitions for State Changes ===== */
+* {
+    transition: opacity var(--transition-base),
+                transform var(--transition-base),
+                filter var(--transition-base);
+}
+
+/* ===== Parallax Effect ===== */
+.stars-layer {
+    will-change: transform;
+}
+
+.nebula-layer {
+    will-change: transform;
+}
+
+.orbit {
+    will-change: transform;
+}
+
+/* ===== Hardware Acceleration ===== */
+.planet,
+.orbit,
+.sun,
+.info-panel,
+.control-panel {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* ===== Reduced Motion Support ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .orbit {
+        animation: none !important;
+    }
+
+    .sun-core {
+        animation: none !important;
+    }
+
+    .earth-clouds {
+        animation: none !important;
+    }
+
+    .saturn-rings {
+        animation: none !important;
+    }
+
+    .stars-layer {
+        animation: none !important;
+    }
+
+    .nebula-layer {
+        animation: none !important;
+    }
+}
+
+/* ===== Print Styles (Hide animations) ===== */
+@media print {
+    .loading-screen,
+    .control-panel,
+    .search-box,
+    .info-panel {
+        display: none;
+    }
+
+    .universe-container {
+        background: white;
+    }
+
+    .planet,
+    .orbit,
+    .sun {
+        animation: none !important;
+    }
+}

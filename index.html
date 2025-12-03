@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="互动式太阳系行星探索网页 - 了解太阳系八大行星">
+    <meta name="keywords" content="太阳系,行星,天文学,教育,互动">
+    <title>太阳系行星探索 - 互动式3D太阳系</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/planets.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">正在加载太阳系...</p>
+        <div class="loading-progress">
+            <div class="loading-bar" id="loadingBar"></div>
+        </div>
+    </div>
+
+    <!-- Main Universe Container -->
+    <main class="universe-container" id="mainContent" aria-label="太阳系模拟器">
+        <!-- Background Layers -->
+        <div class="background-layers" aria-hidden="true">
+            <div class="stars-layer"></div>
+            <div class="nebula-layer"></div>
+        </div>
+
+        <!-- Solar System -->
+        <div class="solar-system" id="solarSystem">
+            <!-- Sun -->
+            <div class="sun-container">
+                <div class="sun" data-planet="sun" role="button" tabindex="0" aria-label="太阳">
+                    <div class="sun-core"></div>
+                    <div class="sun-glow"></div>
+                    <span class="planet-label">太阳</span>
+                </div>
+            </div>
+
+            <!-- Mercury -->
+            <div class="orbit orbit-mercury" data-orbit="mercury">
+                <div class="planet-mercury" data-planet="mercury"
+                     role="button" tabindex="0" aria-label="水星">
+                    <div class="planet-surface"></div>
+                    <div class="planet-glow"></div>
+                    <span class="planet-label">水星</span>
+                </div>
+            </div>
+
+            <!-- Venus -->
+            <div class="orbit orbit-venus" data-orbit="venus">
+                <div class="planet-venus" data-planet="venus"
+                     role="button" tabindex="0" aria-label="金星">
+                    <div class="planet-surface"></div>
+                    <div class="planet-glow"></div>
+                    <span class="planet-label">金星</span>
+                </div>
+            </div>
+
+            <!-- Earth -->
+            <div class="orbit orbit-earth" data-orbit="earth">
+                <div class="planet-earth" data-planet="earth"
+                     role="button" tabindex="0" aria-label="地球">
+                    <div class="planet-surface"></div>
+                    <div class="planet-glow"></div>
+                    <div class="earth-clouds"></div>
+                    <span class="planet-label">地球</span>
+                </div>
+            </div>
+
+            <!-- Mars -->
+            <div class="orbit orbit-mars" data-orbit="mars">
+                <div class="planet-mars" data-planet="mars"
+                     role="button" tabindex="0" aria-label="火星">
+                    <div class="planet-surface"></div>
+                    <div class="planet-glow"></div>
+                    <span class="planet-label">火星</span>
+                </div>
+            </div>
+
+            <!-- Jupiter -->
+            <div class="orbit orbit-jupiter" data-orbit="jupiter">
+                <div class="planet-jupiter" data-planet="jupiter"
+                     role="button" tabindex="0" aria-label="木星">
+                    <div class="planet-surface"></div>
+                    <div class="planet-glow"></div>
+                    <div class="jupiter-stripes"></div>
+                    <span class="planet-label">木星</span>
+                </div>
+            </div>
+
+            <!-- Saturn -->
+            <div class="orbit orbit-saturn" data-orbit="saturn">
+                <div class="planet-saturn" data-planet="saturn"
+                     role="button" tabindex="0" aria-label="土星">
+                    <div class="planet-surface"></div>
+                    <div class="planet-glow"></div>
+                    <div class="saturn-rings"></div>
+                    <span class="planet-label">土星</span>
+                </div>
+            </div>
+
+            <!-- Uranus -->
+            <div class="orbit orbit-uranus" data-orbit="uranus">
+                <div class="planet-uranus" data-planet="uranus"
+                     role="button" tabindex="0" aria-label="天王星">
+                    <div class="planet-surface"></div>
+                    <div class="planet-glow"></div>
+                    <span class="planet-label">天王星</span>
+                </div>
+            </div>
+
+            <!-- Neptune -->
+            <div class="orbit orbit-neptune" data-orbit="neptune">
+                <div class="planet-neptune" data-planet="neptune"
+                     role="button" tabindex="0" aria-label="海王星">
+                    <div class="planet-surface"></div>
+                    <div class="planet-glow"></div>
+                    <span class="planet-label">海王星</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Panel -->
+        <aside class="info-panel" id="planetInfo" role="complementary" aria-label="行星详细信息">
+            <div class="info-header">
+                <h2 class="planet-name" id="infoPlanetName">行星名称</h2>
+                <button class="close-btn" id="closeInfo"
+                        aria-label="关闭信息面板" role="button">&times;</button>
+            </div>
+            <div class="info-content">
+                <div class="planet-image" id="planetImage"></div>
+                <div class="planet-stats" id="planetStats"></div>
+                <div class="planet-description" id="planetDescription"></div>
+                <div class="interesting-fact" id="interestingFact"></div>
+            </div>
+        </aside>
+
+        <!-- Control Panel -->
+        <nav class="control-panel" aria-label="控制面板">
+            <button class="control-btn" id="resetView"
+                    role="button" aria-label="重置视图">🔄 重置视图</button>
+
+            <div class="speed-control">
+                <label for="speedSlider">
+                    <span class="label-text">🚀 动画速度:</span>
+                </label>
+                <input type="range" id="speedSlider"
+                       min="0.5" max="3" step="0.1" value="1"
+                       aria-label="调整动画速度">
+                <span class="speed-value" id="speedValue">1.0x</span>
+            </div>
+
+            <div class="theme-toggle">
+                <input type="checkbox" id="toggleLabels" checked
+                       aria-label="显示/隐藏行星标签">
+                <label for="toggleLabels">显示标签</label>
+            </div>
+        </nav>
+
+        <!-- Search Box -->
+        <div class="search-box" role="search">
+            <input type="search" id="planetSearch"
+                   placeholder="搜索行星..." aria-label="搜索行星"
+                   autocomplete="off">
+            <div class="search-results" id="searchResults" role="listbox"></div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/planet-data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/solar-system.js"></script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+/* ===== Responsive Design ===== */
+
+/* Large Desktop (1200px and up) */
+@media (min-width: 1200px) {
+    .solar-system {
+        transform: rotateX(15deg) rotateY(-10deg) scale(1.1);
+    }
+
+    .info-panel {
+        width: 420px;
+    }
+
+    .orbit-jupiter {
+        width: 350px;
+        height: 350px;
+        margin: -175px 0 0 -175px;
+    }
+
+    .orbit-saturn {
+        width: 420px;
+        height: 420px;
+        margin: -210px 0 0 -210px;
+    }
+
+    .orbit-uranus {
+        width: 490px;
+        height: 490px;
+        margin: -245px 0 0 -245px;
+    }
+
+    .orbit-neptune {
+        width: 560px;
+        height: 560px;
+        margin: -280px 0 0 -280px;
+    }
+}
+
+/* Standard Desktop (992px to 1199px) */
+@media (max-width: 1199px) {
+    .solar-system {
+        transform: rotateX(12deg) rotateY(-8deg) scale(1);
+    }
+
+    .planet-jupiter {
+        width: 45px;
+        height: 45px;
+    }
+
+    .planet-saturn {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Tablet Landscape (768px to 991px) */
+@media (max-width: 991px) {
+    .solar-system {
+        transform: rotateX(10deg) rotateY(-5deg) scale(0.85);
+    }
+
+    .info-panel {
+        width: 350px;
+    }
+
+    .orbit-mercury {
+        width: 100px;
+        height: 100px;
+        margin: -50px 0 0 -50px;
+    }
+
+    .orbit-venus {
+        width: 135px;
+        height: 135px;
+        margin: -67.5px 0 0 -67.5px;
+    }
+
+    .orbit-earth {
+        width: 170px;
+        height: 170px;
+        margin: -85px 0 0 -85px;
+    }
+
+    .orbit-mars {
+        width: 205px;
+        height: 205px;
+        margin: -102.5px 0 0 -102.5px;
+    }
+
+    .orbit-jupiter {
+        width: 280px;
+        height: 280px;
+        margin: -140px 0 0 -140px;
+    }
+
+    .orbit-saturn {
+        width: 335px;
+        height: 335px;
+        margin: -167.5px 0 0 -167.5px;
+    }
+
+    .orbit-uranus {
+        width: 390px;
+        height: 390px;
+        margin: -195px 0 0 -195px;
+    }
+
+    .orbit-neptune {
+        width: 445px;
+        height: 445px;
+        margin: -222.5px 0 0 -222.5px;
+    }
+
+    .control-panel {
+        bottom: 15px;
+        padding: var(--spacing-xs) var(--spacing-md);
+        gap: var(--spacing-md);
+    }
+
+    .control-btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.75rem;
+    }
+
+    .speed-control .label-text {
+        display: none;
+    }
+}
+
+/* Tablet Portrait (576px to 767px) */
+@media (max-width: 767px) {
+    .solar-system {
+        transform: rotateX(8deg) rotateY(0deg) scale(0.7);
+    }
+
+    .info-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        transition: right var(--transition-slow);
+    }
+
+    .info-panel.active {
+        right: 0;
+    }
+
+    @keyframes slide-in-mobile {
+        from {
+            transform: translateY(100%);
+        }
+        to {
+            transform: translateY(0);
+        }
+    }
+
+    .control-panel {
+        flex-wrap: wrap;
+        max-width: 90%;
+        bottom: 10px;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .control-btn {
+        font-size: 0.7rem;
+        padding: 4px 10px;
+    }
+
+    .speed-control {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .speed-control input[type="range"] {
+        width: 150px;
+    }
+
+    .theme-toggle {
+        order: 2;
+    }
+
+    .planet-jupiter {
+        width: 38px;
+        height: 38px;
+    }
+
+    .planet-saturn {
+        width: 34px;
+        height: 34px;
+    }
+
+    .saturn-rings {
+        width: 110%;
+        height: 110%;
+    }
+}
+
+/* Mobile Landscape (481px to 575px) */
+@media (max-width: 575px) and (orientation: landscape) {
+    .solar-system {
+        transform: rotateX(5deg) rotateY(0deg) scale(0.6);
+    }
+
+    .control-panel {
+        flex-direction: row;
+        padding: 5px var(--spacing-sm);
+        gap: var(--spacing-xs);
+    }
+
+    .control-btn {
+        font-size: 0.65rem;
+        padding: 3px 8px;
+    }
+
+    .speed-control {
+        order: 0;
+    }
+
+    .theme-toggle {
+        order: 0;
+    }
+
+    .search-box {
+        top: 10px;
+    }
+
+    .search-box input {
+        font-size: 0.875rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+}
+
+/* Mobile Portrait (0px to 480px) */
+@media (max-width: 480px) {
+    .solar-system {
+        transform: rotateX(5deg) rotateY(0deg) scale(0.55);
+    }
+
+    .planet-label {
+        display: none;
+    }
+
+    body.labels-shown .planet-label {
+        display: block;
+        font-size: 0.65rem;
+        top: calc(100% + 5px);
+    }
+
+    .orbit {
+        border-width: 0.5px;
+    }
+
+    .planet-mercury {
+        width: 12px;
+        height: 12px;
+    }
+
+    .planet-venus {
+        width: 16px;
+        height: 16px;
+    }
+
+    .planet-earth {
+        width: 18px;
+        height: 18px;
+    }
+
+    .planet-mars {
+        width: 14px;
+        height: 14px;
+    }
+
+    .planet-jupiter {
+        width: 32px;
+        height: 32px;
+    }
+
+    .planet-saturn {
+        width: 28px;
+        height: 28px;
+    }
+
+    .planet-uranus {
+        width: 24px;
+        height: 24px;
+    }
+
+    .planet-neptune {
+        width: 22px;
+        height: 22px;
+    }
+
+    .control-panel {
+        position: fixed;
+        bottom: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 5px;
+        padding: 5px;
+        border-radius: 25px;
+        max-width: 95%;
+    }
+
+    .control-btn {
+        font-size: 0.6rem;
+        padding: 3px 6px;
+        white-space: nowrap;
+    }
+
+    .control-btn span {
+        display: none;
+    }
+
+    .speed-control {
+        gap: 3px;
+    }
+
+    .speed-control label {
+        display: none;
+    }
+
+    .speed-control input[type="range"] {
+        width: 80px;
+    }
+
+    .speed-value {
+        font-size: 0.65rem;
+        min-width: 30px;
+    }
+
+    .theme-toggle {
+        font-size: 0.65rem;
+    }
+
+    .theme-toggle label {
+        display: none;
+    }
+
+    .search-box {
+        top: 8px;
+        width: 85%;
+    }
+
+    .search-box input {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.875rem;
+    }
+
+    /* Hide labels on very small screens */
+    body:not(.labels-shown) .planet-label {
+        display: none;
+    }
+
+    /* Larger touch targets */
+    .planet {
+        cursor: default;
+    }
+
+    /* Adjust info panel for mobile */
+    .info-header {
+        padding: var(--spacing-md);
+    }
+
+    .planet-name {
+        font-size: var(--text-xl);
+    }
+
+    .info-content {
+        padding: var(--spacing-md);
+    }
+
+    .planet-image {
+        height: 150px;
+        font-size: var(--text-xl);
+    }
+}
+
+/* Small Mobile (0px to 360px) */
+@media (max-width: 360px) {
+    .solar-system {
+        transform: rotateX(0deg) rotateY(0deg) scale(0.45);
+    }
+
+    .control-panel {
+        padding: 3px;
+        gap: 3px;
+    }
+
+    .control-btn {
+        font-size: 0.55rem;
+        padding: 2px 5px;
+    }
+
+    .speed-control input[type="range"] {
+        width: 70px;
+    }
+
+    .info-panel {
+        width: 100%;
+    }
+
+    .planet-jupiter {
+        width: 28px;
+        height: 28px;
+    }
+
+    .planet-saturn {
+        width: 24px;
+        height: 24px;
+    }
+
+    .saturn-rings {
+        width: 105%;
+        height: 105%;
+    }
+}
+
+/* Extra Small Devices (320px) */
+@media (max-width: 320px) {
+    .solar-system {
+        transform: rotateX(0deg) rotateY(0deg) scale(0.4);
+    }
+
+    .control-panel {
+        flex-direction: column;
+        bottom: 5px;
+        width: 90%;
+    }
+
+    .control-btn {
+        width: 100%;
+    }
+
+    .search-box input {
+        font-size: 0.75rem;
+    }
+}
+
+/* High DPI / Retina Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .planet-surface,
+    .sun-core,
+    .saturn-rings {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .loading-screen,
+    .control-panel,
+    .search-box,
+    .info-panel {
+        display: none !important;
+    }
+
+    .universe-container {
+        background: white !important;
+        height: auto;
+        overflow: visible;
+    }
+
+    .solar-system {
+        transform: none !important;
+        position: static;
+        page-break-inside: avoid;
+    }
+
+    .orbit {
+        display: none;
+    }
+
+    .planet {
+        position: static;
+        transform: none;
+        margin: 20px;
+        display: inline-block;
+    }
+
+    .planet::after {
+        content: attr(data-planet);
+        display: block;
+        text-align: center;
+        margin-top: 5px;
+        font-size: 12px;
+    }
+}
+
+/* Accessibility: Large Text Support */
+@media (min-resolution: 1.5dppx) {
+    .planet-label {
+        font-size: 1rem;
+    }
+}
+
+/* Accessibility: High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: rgba(255, 255, 255, 0.5);
+        --text-muted: #fff;
+    }
+
+    .orbit {
+        border-width: 2px;
+    }
+
+    .planet {
+        filter: brightness(1.5) contrast(1.5);
+    }
+}
+
+/* Landscape orientation on mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .solar-system {
+        transform: rotateX(5deg) rotateY(0deg) scale(0.6);
+    }
+
+    .info-panel {
+        width: 320px;
+    }
+
+    .control-panel {
+        flex-direction: row;
+        padding: 5px var(--spacing-sm);
+        gap: var(--spacing-sm);
+    }
+
+    .control-btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .speed-control .label-text {
+        display: inline;
+    }
+}
+
+/* Portrait orientation on mobile */
+@media (min-width: 481px) and (max-width: 767px) and (orientation: portrait) {
+    .info-panel {
+        position: fixed;
+        bottom: -50%;
+        left: 0;
+        right: 0;
+        height: 50%;
+        width: 100%;
+        transition: bottom var(--transition-slow);
+    }
+
+    .info-panel.active {
+        bottom: 0;
+    }
+
+    .info-header {
+        border-bottom: none;
+        border-top: 1px solid var(--border-color);
+    }
+}
+
+/* Foldable devices support */
+@media (max-width: 700px) {
+    .solar-system {
+        transition: transform var(--transition-slow);
+    }
+
+    .info-panel {
+        transition: right var(--transition-slow), bottom var(--transition-slow);
+    }
+}
+
+/* Large touch targets on touch devices */
+@media (hover: none) {
+    .planet {
+        /* Increase hit area on touch devices */
+        transform: translateX(-50%) scale(1.1);
+    }
+
+    .planet:hover {
+        transform: translateX(-50%) scale(1.2);
+    }
+
+    .close-btn,
+    .control-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}

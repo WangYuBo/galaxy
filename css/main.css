@@ -1,0 +1,705 @@
+/* ===== CSS Variables & Root Styles ===== */
+:root {
+    /* Colors */
+    --primary-color: #64ffda;
+    --secondary-color: #ff6b6b;
+    --accent-color: #ffd93d;
+    --text-light: #e8eaed;
+    --text-muted: #9aa0a6;
+    --bg-dark: #0a0e27;
+    --bg-darker: #050816;
+    --bg-panel: rgba(15, 20, 45, 0.95);
+    --border-color: rgba(100, 255, 218, 0.2);
+
+    /* Planet Colors */
+    --sun-color: #FDB813;
+    --mercury-color: #8C7853;
+    --venus-color: #FFC649;
+    --earth-color: #6B93D6;
+    --mars-color: #C1440E;
+    --jupiter-color: #D88C47;
+    --saturn-color: #FAD5A5;
+    --uranus-color: #4FD0E7;
+    --neptune-color: #4166F5;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Typography */
+    --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-mono: 'Courier New', monospace;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 2rem;
+
+    /* Animation */
+    --animation-speed: 1;
+    --transition-fast: 0.2s;
+    --transition-base: 0.3s;
+    --transition-slow: 0.5s;
+
+    /* Layout */
+    --panel-width: 380px;
+    --control-height: 60px;
+}
+
+/* ===== Reset & Base Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: var(--font-primary);
+    color: var(--text-light);
+    background: var(--bg-darker);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at top, var(--bg-dark) 0%, var(--bg-darker) 100%),
+        url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.4"/></svg>');
+    background-size: cover, 100px 100px;
+}
+
+/* ===== Loading Screen ===== */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: opacity var(--transition-slow), visibility var(--transition-slow);
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(100, 255, 218, 0.1);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.loading-text {
+    margin-top: var(--spacing-md);
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.loading-progress {
+    width: 300px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin-top: var(--spacing-lg);
+    overflow: hidden;
+}
+
+.loading-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 2px;
+    transition: width var(--transition-base);
+    animation: loadingProgress 2s ease-in-out;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes loadingProgress {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+/* ===== Universe Container ===== */
+.universe-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
+    overflow: hidden;
+}
+
+/* ===== Background Layers ===== */
+.background-layers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stars-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 160px 30px, #ddd, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: stars-drift 120s linear infinite;
+    opacity: 0.7;
+}
+
+.nebula-layer {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(ellipse at center, rgba(138, 43, 226, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 40%, rgba(255, 20, 147, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 60%, rgba(0, 191, 255, 0.05) 0%, transparent 50%);
+    animation: nebula-rotate 180s linear infinite;
+}
+
+@keyframes stars-drift {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(-200px, -100px);
+    }
+}
+
+@keyframes nebula-rotate {
+    from {
+        transform: rotate(0deg) scale(1);
+    }
+    to {
+        transform: rotate(360deg) scale(1.1);
+    }
+}
+
+/* ===== Solar System ===== */
+.solar-system {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(15deg) rotateY(-10deg);
+    z-index: 2;
+}
+
+/* ===== Orbit System ===== */
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    transform-origin: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    transition: all var(--transition-slow);
+}
+
+.orbit:hover {
+    border-color: rgba(100, 255, 218, 0.3);
+}
+
+/* Individual Orbit Sizes */
+.orbit-mercury {
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    animation: orbit-rotate calc(3s / var(--animation-speed)) linear infinite;
+}
+.orbit-venus {
+    width: 160px;
+    height: 160px;
+    margin: -80px 0 0 -80px;
+    animation: orbit-rotate calc(5s / var(--animation-speed)) linear infinite;
+}
+.orbit-earth {
+    width: 200px;
+    height: 200px;
+    margin: -100px 0 0 -100px;
+    animation: orbit-rotate calc(7s / var(--animation-speed)) linear infinite;
+}
+.orbit-mars {
+    width: 240px;
+    height: 240px;
+    margin: -120px 0 0 -120px;
+    animation: orbit-rotate calc(9s / var(--animation-speed)) linear infinite;
+}
+.orbit-jupiter {
+    width: 320px;
+    height: 320px;
+    margin: -160px 0 0 -160px;
+    animation: orbit-rotate calc(13s / var(--animation-speed)) linear infinite;
+}
+.orbit-saturn {
+    width: 380px;
+    height: 380px;
+    margin: -190px 0 0 -190px;
+    animation: orbit-rotate calc(15s / var(--animation-speed)) linear infinite;
+}
+.orbit-uranus {
+    width: 440px;
+    height: 440px;
+    margin: -220px 0 0 -220px;
+    animation: orbit-rotate calc(18s / var(--animation-speed)) linear infinite;
+}
+.orbit-neptune {
+    width: 500px;
+    height: 500px;
+    margin: -250px 0 0 -250px;
+    animation: orbit-rotate calc(20s / var(--animation-speed)) linear infinite;
+}
+
+@keyframes orbit-rotate {
+    from {
+        transform: rotateY(0deg) rotateX(0deg);
+    }
+    to {
+        transform: rotateY(360deg) rotateX(0deg);
+    }
+}
+
+/* ===== Planet Base Styles ===== */
+.planet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform-style: preserve-3d;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    will-change: transform, filter;
+}
+
+.planet:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+.planet-surface {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+}
+
+.planet-glow {
+    position: absolute;
+    top: -15%;
+    left: -15%;
+    right: -15%;
+    bottom: -15%;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    pointer-events: none;
+    filter: blur(5px);
+}
+
+.planet-label {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    opacity: 0.9;
+    transition: opacity var(--transition-base);
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+}
+
+.planet:hover {
+    transform: translateX(-50%) scale(1.3);
+    z-index: 100;
+    filter: brightness(1.3) drop-shadow(0 0 20px currentColor);
+}
+
+.planet:hover .planet-glow {
+    opacity: 0.7;
+}
+
+/* ===== Information Panel ===== */
+.info-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: var(--panel-width);
+    height: 100%;
+    background: var(--bg-panel);
+    backdrop-filter: blur(10px);
+    border-left: 1px solid var(--border-color);
+    transition: right var(--transition-slow);
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.info-panel.active {
+    right: 0;
+}
+
+.info-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.info-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.info-panel::-webkit-scrollbar-thumb {
+    background: rgba(100, 255, 218, 0.3);
+    border-radius: 4px;
+}
+
+.info-header {
+    position: sticky;
+    top: 0;
+    background: var(--bg-panel);
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.planet-name {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: var(--text-3xl);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close-btn:hover {
+    color: var(--primary-color);
+    background: rgba(100, 255, 218, 0.1);
+}
+
+.info-content {
+    padding: var(--spacing-lg);
+}
+
+.planet-image {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    margin-bottom: var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(100, 255, 218, 0.1), rgba(255, 217, 61, 0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-3xl);
+}
+
+.planet-stats {
+    margin-bottom: var(--spacing-lg);
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.stat-value {
+    color: var(--text-light);
+    font-weight: 600;
+    font-family: var(--font-mono);
+}
+
+.stat-item.interesting-fact {
+    border-left: 3px solid var(--accent-color);
+    padding-left: var(--spacing-sm);
+    background: rgba(255, 217, 61, 0.05);
+}
+
+.stat-item.interesting-fact .stat-value {
+    color: var(--accent-color);
+}
+
+.planet-description {
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: var(--spacing-md);
+}
+
+.interesting-fact {
+    padding: var(--spacing-md);
+    background: rgba(255, 217, 61, 0.1);
+    border-left: 3px solid var(--accent-color);
+    border-radius: 4px;
+    margin-top: var(--spacing-md);
+}
+
+.interesting-fact strong {
+    color: var(--accent-color);
+    display: block;
+    margin-bottom: var(--spacing-xs);
+}
+
+/* ===== Control Panel ===== */
+.control-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-panel);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn {
+    background: none;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition: all var(--transition-base);
+}
+
+.control-btn:hover {
+    background: rgba(100, 255, 218, 0.2);
+    transform: translateY(-2px);
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.speed-control label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.speed-control input[type="range"] {
+    width: 100px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.speed-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.speed-control input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.speed-value {
+    font-family: var(--font-mono);
+    color: var(--accent-color);
+    font-size: var(--text-sm);
+    min-width: 40px;
+    text-align: center;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.theme-toggle input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.theme-toggle label {
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+
+/* ===== Search Box ===== */
+.search-box {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(400px, 90%);
+    z-index: 100;
+}
+
+.search-box input {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-panel);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    color: var(--text-light);
+    font-size: var(--text-base);
+    transition: all var(--transition-base);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+}
+
+.search-box input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: var(--bg-panel);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-result-item {
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.search-result-item:hover {
+    background: rgba(100, 255, 218, 0.1);
+}
+
+.search-result-item:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.search-result-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ===== Utility Classes ===== */
+.hidden {
+    display: none !important;
+}
+
+.dimmed {
+    opacity: 0.3;
+    filter: grayscale(0.8);
+}
+
+.centered {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999;
+}
+
+/* ===== Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus visible for better keyboard navigation */
+.planet:focus-visible,
+.control-btn:focus-visible,
+.close-btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+}
